@@ -29,6 +29,12 @@ La colonne *Disponible sur* indique les classes (DFA, NFA, GNFA) qui possèdent 
 |---|---|---|---|
 | `difference` | DFA | Différence des langages : mots de ``self`` absents de ``other``. | O(\|Q1\| * \|Q2\| * \|Sigma\|) |
 
+## `fa.dfa_mixins.distinction`
+
+| Méthode | Disponible sur | Résumé | Complexité |
+|---|---|---|---|
+| `distinguishing_suffix` | DFA | Plus court suffixe qui **distingue** les états ``p`` et ``q`` : un mot ``w`` tel qu'exactement | O(\|Q\|^2 * \|Sigma\|) |
+
 ## `fa.dfa_mixins.execution`
 
 | Méthode | Disponible sur | Résumé | Complexité |

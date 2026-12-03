@@ -75,6 +75,8 @@ len(d.syntactic_monoid())  # -> 3
 d.is_star_free()  # -> False
 [sorted(c) for c in d.strongly_connected_components()]  # -> [['0', '1', '2']]
 d.pair_table_str(show_round=True)  # -> ' 0 1\n1 0\n2 0 1'
+d.distinguishing_suffix("1", "2")  # -> 'a'
+d.distinguishing_suffix("0", "0")  # -> None
 ```
 
 `is_star_free()` applique le théorème de Schützenberger : ce langage a pour monoïde syntaxique le
