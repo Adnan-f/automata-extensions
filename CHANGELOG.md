@@ -1,5 +1,9 @@
 # Historique des versions
 
+## Non publié
+
+- `ExtendedDFA.distinguishing_suffix(p, q)` : plus court suffixe qui distingue deux états (`None` si équivalents).
+
 ## 0.2.0 — extensions originales
 
 ### Ajouté

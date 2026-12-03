@@ -57,6 +57,7 @@ dans `ExtendedFA` et marchent donc sur DFA, NFA et GNFA. Un drapeau de classe
   jamais marquée désigne deux états **équivalents**. Propriété utile : *le round d'une paire est la
   longueur du plus court mot qui distingue les deux états* (vérifié par test contre
   `distinguishing_word`). *O(n²·|Σ|)* par round.
+- **Suffixe distinguant** (`distinguishing_suffix(p, q)`) : parcours en largeur des couples d'états depuis `(p, q)` ; le premier couple de finalités différentes donne le plus court suffixe qui sépare les deux états (sa longueur est le round de `pair_table`). `None` si les états sont équivalents. *O(n²·|Σ|)*.
 - **Classes de Myhill-Nerode** : les états non distinguables (union-find sur les paires `None`).
   **Minimiser** = fusionner chaque classe ; le résultat est unique à renommage près.
 - **Brzozowski** (`brzozowski_minimize`) : `déterminiser(renverser(déterminiser(renverser(A))))` donne le
