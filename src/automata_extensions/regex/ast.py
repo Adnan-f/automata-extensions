@@ -162,6 +162,70 @@ class Regex:
         """Pour chaque position i, positions pouvant suivre immédiatement i."""
         return {i: frozenset(s) for i, s in self._glushkov()[3].items()}
 
+    def alphabetic_width(self) -> int:
+        """
+        Largeur alphabétique : nombre d'**occurrences** de symboles dans l'expression (c'est
+        aussi le nombre d'états, moins un, de son automate de Glushkov).
+
+        Complexity
+        ----------
+        O(taille de l'expression)
+        """
+        return len(self._glushkov()[4])
+
+    def is_deterministic(self) -> bool:
+        """
+        Teste si l'expression est **déterministe** (« 1-non ambiguë ») : en lisant un mot de
+        gauche à droite, on sait toujours quelle occurrence de symbole de l'expression est
+        lue. Critère de Brüggemann-Klein et Wood : l'automate de Glushkov est déterministe,
+        c'est-à-dire que ni ``firstpos`` ni aucun ``followpos(p)`` ne contient deux positions
+        portant le même symbole.
+
+        La propriété est **syntaxique** : ``a|a`` n'est pas déterministe alors que ``a`` l'est,
+        et ``(a|b)*a`` ne l'est pas alors que le langage est décrit par l'expression
+        déterministe ``b*a(b*a)*``. On l'évalue donc sur l'arbre tel qu'il est écrit, sans
+        ``simplify()`` préalable. C'est la contrainte imposée aux modèles de contenu DTD et XML
+        Schema.
+
+        Complexity
+        ----------
+        O(n^2) dans le pire cas (taille de ``followpos``).
+
+        References
+        ----------
+        Brüggemann-Klein & Wood, « One-unambiguous regular languages » (1998).
+        """
+        _, first, _, follow, chars = self._glushkov()
+
+        def distinct(positions) -> bool:
+            symbols = [chars[i] for i in positions]
+            return len(symbols) == len(set(symbols))
+
+        return distinct(first) and all(distinct(targets) for targets in follow.values())
+
+    def star_height(self) -> int:
+        """
+        Hauteur d'étoile : profondeur maximale d'imbrication d'étoiles de Kleene (``a*b*`` : 1,
+        ``(a*b)*`` : 2). Parcours itératif, sans limite de récursion.
+
+        Complexity
+        ----------
+        O(taille de l'expression)
+        """
+        heights = {}
+        stack = [(self, False)]
+        while stack:
+            node, expanded = stack.pop()
+            children = (node.items if isinstance(node, (Union, Concat))
+                        else (node.inner,) if isinstance(node, Star) else ())
+            if expanded:
+                tallest = max((heights[id(c)] for c in children), default=0)
+                heights[id(node)] = tallest + 1 if isinstance(node, Star) else tallest
+            else:
+                stack.append((node, True))
+                stack.extend((child, False) for child in children)
+        return heights[id(self)]
+
     def to_glushkov_nfa(self, input_symbols: Optional[Iterable[str]] = None):
         """
         NFA de Glushkov (sans ε-transition) : états 0 (initial) et 1..n (positions).

@@ -1,5 +1,22 @@
 # Historique des versions
 
+## 0.2.0 — extensions originales
+
+### Ajouté
+- **Fermetures de langage** (`prefixes`, `suffixes`, `factors`, `subsequences`, `supersequences`, `cyclic_shift`).
+- **Lemme de pompage constructif** (`pumping_length`, `pumping_decomposition`, `verify_pumping`).
+- **Théorie des codes** : `is_prefix_free`, `is_suffix_free`, `is_bifix_free` ; module `codes` (Sardinas-Patterson, Kraft).
+- **Apprentissage actif** : algorithme L* d'Angluin (`learning.learn_dfa`, `learn_from_automaton`).
+- **Minimisation** : `moore_partitions` (partitions de Moore) et `hopcroft_minimize`.
+- **Expressions régulières** : `is_deterministic` (1-non ambiguë), `star_height`, `alphabetic_width`.
+- **Ambiguïté des NFA** : `count_accepting_paths`, `ambiguity_witness`, `is_unambiguous`, `bisimulation_quotient`.
+- **Énumération shortlex** : `rank`, `nth_word`, `count_words_up_to`.
+
+### Qualité
+- Chaque extension est testée contre un oracle indépendant (définition mathématique, force brute ou autre
+  algorithme) ; 29 mutations volontaires du code, toutes détectées sauf une équivalente.
+
+
 ## 0.1.0 — novembre 2026
 
 Première version complète, construite par phases (chacune sur sa branche, fusionnée dans `main`).

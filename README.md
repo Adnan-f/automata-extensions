@@ -135,6 +135,71 @@ generate("dfa_to_regex", seed=0).feedback("a*")  # -> "Votre réponse et la solu
 
 Types disponibles : `dfa_to_regex`, `regex_to_dfa`, `minimize`, `determinize`.
 
+## Extensions : pompage, codes, ambiguïté, apprentissage
+
+Au-delà du cahier des charges, des outils de cours **vérifiés par des oracles indépendants** (force brute,
+définitions mathématiques, autres algorithmes) :
+
+```python
+ab = ExtendedDFA.from_regex("ab", input_symbols={"a", "b"})
+ab.cyclic_shift().accepts_input("ba")  # -> True
+ab.subsequences().accepts_input("b")  # -> True
+ab.supersequences().accepts_input("bab")  # -> True
+ab.supersequences().accepts_input("ba")  # -> False
+d.pumping_length()  # -> 3
+d.pumping_decomposition("baaba")  # -> ('', 'b', 'aaba')
+d.verify_pumping("", "b", "aaba")  # -> True
+```
+
+Le lemme de pompage devient **constructif** : `y` est la boucle de l'exécution dans le DFA minimal.
+`prefixes`, `suffixes`, `factors`, `subsequences`, `supersequences` et `cyclic_shift` renvoient des NFA
+(les langages réguliers sont clos par toutes ces opérations).
+
+```python
+d.nth_word(3)  # -> 'aaa'
+d.rank("aaab")  # -> 5
+d.count_words_up_to(3)  # -> 5
+[len(p) for p in d.moore_partitions()]  # -> [2, 3]
+d.hopcroft_minimize().is_isomorphic_to(d.residual_automaton())  # -> True
+```
+
+`rank` et `nth_word` numérotent les mots du langage dans l'ordre shortlex **sans rien énumérer**
+(programmation dynamique sur l'automate). `moore_partitions` montre les rounds de l'algorithme de Moore.
+
+```python
+from automata_extensions.codes import is_uniquely_decodable, kraft_sum
+
+parse_regex("(a|b)*a").is_deterministic()  # -> False
+parse_regex("b*a(b*a)*").is_deterministic()  # -> True
+parse_regex("(a(b*c)*|d)*").star_height()  # -> 3
+g = parse_regex("a*a*").to_glushkov_nfa()
+g.count_accepting_paths("aaa")  # -> 4
+g.ambiguity_witness()  # -> 'a'
+parse_regex("(ab)*").to_glushkov_nfa().is_unambiguous()  # -> True
+ExtendedDFA.from_regex("a|ba|bba", input_symbols={"a", "b"}).is_prefix_free()  # -> True
+is_uniquely_decodable({"a", "ab", "ba"})  # -> False
+is_uniquely_decodable({"0", "01", "11"})  # -> True
+kraft_sum({"0", "10", "11"}, 2)  # -> Fraction(1, 1)
+```
+
+`is_deterministic` teste si une expression est **1-non ambiguë** (modèles de contenu DTD et XML Schema) : c'est une
+propriété *syntaxique*, `(a|b)*a` ne l'est pas alors que `b*a(b*a)*`, qui décrit le même langage, l'est.
+L'ambiguïté d'un NFA se mesure par le nombre de chemins acceptants ; on utilise l'automate de Glushkov, car
+supprimer les ε-transitions peut changer l'ambiguïté.
+
+```python
+from automata_extensions.learning import learn_from_automaton
+
+target = ExtendedDFA.from_regex("(a|b)*abb", input_symbols={"a", "b"})
+result = learn_from_automaton(target)         # l'apprenant ne voit que des questions oui/non et des contre-exemples
+len(result.dfa.states)  # -> 4
+result.dfa.is_equivalent(target)  # -> True
+```
+
+L'algorithme **L\*** d'Angluin retrouve le DFA minimal d'un langage à partir de questions d'appartenance et
+d'équivalence : ici, l'enseignant répond par `accepts_input` et par `distinguishing_word`.
+
+
 ## Visualisation
 
 ```python notest

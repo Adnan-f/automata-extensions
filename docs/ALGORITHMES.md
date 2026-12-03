@@ -158,3 +158,51 @@ dans `ExtendedFA` et marchent donc sur DFA, NFA et GNFA. Un drapeau de classe
 | Dérivées (DFA d'une regex) | *O(d·\|Σ\|)* dérivées, *d* fini |
 | Élimination d'états, Arden | *O(n³)* opérations sur expressions |
 | Monoïde de transitions | *O(\|M\|·\|Σ\|·n)*, \|M\| ≤ nⁿ |
+
+## 11. Extensions
+
+Ces méthodes vont au-delà du cahier des charges : chacune est vérifiée contre un oracle indépendant.
+
+- **Fermetures** (`prefixes`, `suffixes`, `factors`, `subsequences`, `supersequences`, `cyclic_shift`) : on
+  travaille sur les états *utiles* (accessibles et coaccessibles). Préfixes : tous les états deviennent finals.
+  Suffixes et facteurs : un nouvel état initial est relié par ε à tous les états utiles. Sous-mots (clôture vers le
+  bas) : chaque transition `p -a-> q` reçoit une ε-transition `p -> q` (lemme de Higman : le résultat est toujours
+  régulier). Sur-mots (clôture vers le haut) : une boucle sur chaque symbole à chaque état. Décalage circulaire
+  `{vu : uv ∈ L}` : deux copies de l'automate par état de jonction `q` ; on lit `v` de `q` à un final, on saute à
+  l'initial, on lit `u` jusqu'à `q` (2·|Q|² + 1 états). Toutes ces opérations renvoient un NFA.
+- **Lemme de pompage constructif** : `p` est le nombre d'états du DFA minimal complet ; pour un mot accepté, on
+  suit l'exécution et le premier état répété fournit la boucle `y` de `w = xyz` avec `|xy| ≤ p`, `|y| ≥ 1`.
+- **Codes** : un langage est *sans préfixe* ssi, dans son DFA élagué, aucun état final n'a de transition
+  sortante. `is_uniquely_decodable` implémente Sardinas-Patterson (suffixes pendants) ; `kraft_sum` calcule
+  `Σ k^-|w|` en fraction exacte (McMillan : `≤ 1` pour un code).
+- **L\*** (Angluin) : un tableau d'observation (préfixes × suffixes) rendu *clos* et *cohérent* donne un DFA
+  hypothèse ; chaque contre-exemple ajoute ses préfixes. Le résultat est le DFA **minimal**, avec au plus `n`
+  questions d'équivalence pour `n` états.
+- **Moore et Hopcroft** : `moore_partitions` raffine `{finals, non-finals}` jusqu'à stabilité (le bloc d'un état
+  dans `Pk` est l'ensemble des états qu'aucun mot de longueur ≤ k ne distingue) ; `hopcroft_minimize` ne
+  retraite que le plus petit morceau de chaque bloc scindé (`O(|Σ| n log n)` avec les bonnes structures de
+  données ; la version fournie est pédagogique).
+- **Expressions déterministes** : `e` est 1-non ambiguë ssi son automate de Glushkov est déterministe (ni
+  `firstpos` ni aucun `followpos(p)` ne contient deux positions de même symbole). C'est une propriété
+  *syntaxique* : `(a|b)*a` ne l'est pas, `b*a(b*a)*` (même langage) l'est.
+- **Ambiguïté d'un NFA** : un NFA est non ambigu ssi tout mot accepté a un seul chemin acceptant. On cherche, par
+  un parcours du produit de l'automate avec lui-même muni d'un drapeau « les deux chemins ont différé », le plus
+  court mot atteignant un couple d'états finaux. Attention : **supprimer les ε-transitions peut changer
+  l'ambiguïté** (Thompson de `a|b` devient ambigu), d'où l'usage de l'automate de Glushkov.
+- **Quotient par bisimulation** : on fusionne les états de même finalité et de mêmes transitions vers des classes
+  équivalentes (raffinement de partition) ; sur un DFA complet accessible, on retrouve les classes de Nerode.
+- **Énumération shortlex** : `cnt[l][q]` = nombre de mots de longueur `l` acceptés depuis `q`. Le rang d'un mot
+  somme les mots plus courts puis, lettre à lettre, ceux qui prennent une lettre plus petite ; `nth_word` fait
+  l'opération inverse, sans rien énumérer.
+
+| Méthode | Temps |
+|---|---|
+| `prefixes`, `suffixes`, `factors`, `subsequences` | *O(n + \|E\|)* |
+| `supersequences` | *O(n·\|Σ\| + \|E\|)* |
+| `cyclic_shift` | *O(n² + n·\|E\|)* |
+| `pumping_decomposition` | *O(\|w\|)* après le DFA minimal |
+| `is_prefix_free` | *O(n + \|E\|)* (déterminisation éventuelle) |
+| `hopcroft_minimize` | *O(\|Σ\|·n log n)* (idéal) |
+| `ambiguity_witness` | *O(n²·\|Σ\|)* |
+| `bisimulation_quotient` | *O(n·\|E\|)* |
+| `rank`, `nth_word` | *O(\|mot\|·n·\|Σ\|)* |

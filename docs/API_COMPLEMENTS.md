@@ -99,7 +99,7 @@ two_state_gnfa = gnfa.eliminate_states()
 
 `parse` et `parse_regex` analysent `|`, `*`, `+`, `?`, les parenthèses et les échappements. Les
 constructeurs `union`, `concat`, `star`, `plus`, `optional`, ainsi que les nœuds `Empty`,
-`Epsilon`, `Symbol`, `Union`, `Concat` et `Star`, construisent l'AST immuable. `EMPTY` et `EPSILON`
+`Epsilon`, `Symbol`, `Union`, `Concat` et `Star`, construisent l'AST immuable. `EMcode PTY` et `EPSILON`
 sont les constantes des langages vide et du mot vide.
 
 ```python
