@@ -3,6 +3,7 @@
 from automata.fa.dfa import DFA
 
 from .base import ExtendedFA
+from .dfa_mixins.hopcroft import HopcroftMixin
 from .dfa_mixins.completeness import CompletenessMixin
 from .dfa_mixins.complement import ComplementMixin
 from .dfa_mixins.product import ProductMixin
@@ -19,6 +20,7 @@ from .dfa_mixins.syntactic_monoid import SyntacticMonoidMixin
 
 
 class ExtendedDFA(
+    HopcroftMixin,
     SyntacticMonoidMixin,
     ResidualMixin,
     ExecutionMixin,

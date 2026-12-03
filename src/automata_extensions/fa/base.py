@@ -12,6 +12,10 @@ from typing import Any, Dict
 
 from automata.fa.fa import FA
 
+from .fa_mixins.pumping import PumpingMixin
+from .fa_mixins.enumeration import EnumerationMixin
+from .fa_mixins.code_properties import CodePropertiesMixin
+from .fa_mixins.closures import ClosureMixin
 from .fa_mixins.brzozowski import BrzozowskiMixin
 from .fa_mixins.equations_fa import EquationsMixin
 from .fa_mixins.scc import SCCMixin
@@ -34,6 +38,10 @@ from .fa_mixins.visualisation import VisualisationMixin
 from .fa_mixins.counterexample import CounterexampleMixin
 
 class ExtendedFA(
+    EnumerationMixin,
+    CodePropertiesMixin,
+    PumpingMixin,
+    ClosureMixin,
     EquationsMixin,
     SCCMixin,
     BrzozowskiMixin,

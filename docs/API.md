@@ -41,6 +41,13 @@ La colonne *Disponible sur* indique les classes (DFA, NFA, GNFA) qui possèdent 
 |---|---|---|---|
 | `from_regex` | DFA | DFA reconnaissant le langage de ``regex``, sans passer par un NFA. | O(n * \|Sigma\|) dérivées, n = nombre de dérivées distinctes. |
 
+## `fa.dfa_mixins.hopcroft`
+
+| Méthode | Disponible sur | Résumé | Complexité |
+|---|---|---|---|
+| `hopcroft_minimize` | DFA | DFA minimal complet par l'**algorithme de Hopcroft** (raffinement par « séparateurs »). | O(\|Sigma\| * \|Q\| log \|Q\|) (avec des structures de données adaptées ; cette version pédagogique utilise des ensembles Python). |
+| `moore_partitions` | DFA | Les partitions successives de l'**algorithme de Moore**. | O(\|Q\|^2 * \|Sigma\|) dans le pire cas (au plus \|Q\| rounds). |
+
 ## `fa.dfa_mixins.inclusion`
 
 | Méthode | Disponible sur | Résumé | Complexité |
@@ -126,6 +133,25 @@ La colonne *Disponible sur* indique les classes (DFA, NFA, GNFA) qui possèdent 
 |---|---|---|---|
 | `brzozowski_minimize` | DFA, NFA, GNFA | DFA minimal équivalent, par l'algorithme de Brzozowski. | O(2^\|Q\|) dans le pire cas (la déterminisation peut exploser), mais se comporte bien en pratique. |
 
+## `fa.fa_mixins.closures`
+
+| Méthode | Disponible sur | Résumé | Complexité |
+|---|---|---|---|
+| `cyclic_shift` | DFA, NFA, GNFA | NFA du **décalage circulaire** ``Cyc(L) = {vu : uv dans L}``. | O(\|Q\|^2 + \|Q\| * \|E\|) |
+| `factors` | DFA, NFA, GNFA | NFA de ``Fact(L) = {u : il existe x, y avec xuy dans L}`` (facteurs ou sous-chaînes | O(\|Q\| + \|E\|) |
+| `prefixes` | DFA, NFA, GNFA | NFA de ``Pref(L) = {u : il existe v avec uv dans L}``. | O(\|Q\| + \|E\|) |
+| `subsequences` | DFA, NFA, GNFA | NFA de la **clôture vers le bas** de ``L`` pour l'ordre des sous-mots (``u`` est un | O(\|Q\| + \|E\|) |
+| `suffixes` | DFA, NFA, GNFA | NFA de ``Suff(L) = {v : il existe u avec uv dans L}``. | O(\|Q\| + \|E\|) |
+| `supersequences` | DFA, NFA, GNFA | NFA de la **clôture vers le haut** de ``L`` : les mots contenant, comme sous-mot, un mot | O(\|Q\| * \|Sigma\| + \|E\|) |
+
+## `fa.fa_mixins.code_properties`
+
+| Méthode | Disponible sur | Résumé | Complexité |
+|---|---|---|---|
+| `is_bifix_free` | DFA, NFA, GNFA | Teste si le langage est à la fois sans préfixe et sans suffixe (code *bifixe*). | — |
+| `is_prefix_free` | DFA, NFA, GNFA | Teste si aucun mot du langage n'est préfixe **strict** d'un autre mot du langage | O(\|Q\| + \|E\|) après déterminisation éventuelle. |
+| `is_suffix_free` | DFA, NFA, GNFA | Teste si aucun mot du langage n'est suffixe strict d'un autre (langage préfixe du miroir). | O(2^\|Q\|) dans le pire cas (déterminisation du miroir). |
+
 ## `fa.fa_mixins.counterexample`
 
 | Méthode | Disponible sur | Résumé | Complexité |
@@ -147,6 +173,14 @@ La colonne *Disponible sur* indique les classes (DFA, NFA, GNFA) qui possèdent 
 | Méthode | Disponible sur | Résumé | Complexité |
 |---|---|---|---|
 | `is_deterministic` | DFA, NFA, GNFA | Teste si la fonction de transition est déterministe. | O(\|E\|) |
+
+## `fa.fa_mixins.enumeration`
+
+| Méthode | Disponible sur | Résumé | Complexité |
+|---|---|---|---|
+| `count_words_up_to` | DFA, NFA, GNFA | Nombre de mots du langage de longueur au plus ``max_length``. | O(max_length * \|Q\| * \|Sigma\|) |
+| `nth_word` | DFA, NFA, GNFA | Le mot de rang ``index`` (à partir de 0) du langage, dans l'ordre shortlex ; réciproque | O(longueur du résultat * \|Q\| * \|Sigma\|) |
+| `rank` | DFA, NFA, GNFA | Rang (à partir de 0) de ``word`` parmi les mots du langage, dans l'ordre shortlex : le | O(\|mot\| * \|Q\| * \|Sigma\|) |
 
 ## `fa.fa_mixins.equations_fa`
 
@@ -182,8 +216,16 @@ La colonne *Disponible sur* indique les classes (DFA, NFA, GNFA) qui possèdent 
 | Méthode | Disponible sur | Résumé | Complexité |
 |---|---|---|---|
 | `is_morphism_to` | DFA, NFA, GNFA | Teste si ``state_map`` est un morphisme d'automate valide de ``self`` vers ``other``. | O(\|Q\| * \|Sigma\|) |
-| `project` | DFA, NFA, GNFA | Relabellise (ou efface, avec ``None``) les symboles d'entrée. | O(\|Q\| * \|Sigma\|) |
+| `project` | DFA, NFA, GNFA | Relabellise ou efface les symboles d'entrée (homomorphisme de mots). | O(\|Q\| * \|Sigma\|) |
 | `quotient_by` | DFA, NFA, GNFA | Fusionne des états selon une application donnée. | O(\|Q\| * \|Sigma\|) |
+
+## `fa.fa_mixins.pumping`
+
+| Méthode | Disponible sur | Résumé | Complexité |
+|---|---|---|---|
+| `pumping_decomposition` | DFA, NFA, GNFA | Découpage ``(x, y, z)`` d'un mot **accepté** avec ``\|xy\| <= p``, ``\|y\| >= 1`` et | O(\|mot\|) après la construction du DFA minimal. |
+| `pumping_length` | DFA, NFA, GNFA | Plus petite longueur de pompage « naturelle » : le nombre d'états du DFA minimal complet. | O(\|Q\|^2 * \|Sigma\|) |
+| `verify_pumping` | DFA, NFA, GNFA | Vérifie ``y != ''`` et que ``x y^k z`` est accepté pour ``k = 0, 1, ..., up_to``. | O(up_to * \|mot\|) |
 
 ## `fa.fa_mixins.quotient_fa`
 
@@ -259,6 +301,15 @@ La colonne *Disponible sur* indique les classes (DFA, NFA, GNFA) qui possèdent 
 | `eliminate_state` | GNFA | GNFA équivalent sans l'état ``state`` (un pas de la méthode d'élimination). | O(\|Q\|^2) opérations sur des expressions régulières. |
 | `eliminate_states` | GNFA | Élimine tous les états intermédiaires ; il reste le GNFA à deux états dont la | O(\|Q\|^3) opérations sur des expressions (tailles potentiellement exponentielles). |
 
+## `fa.nfa_mixins.ambiguity`
+
+| Méthode | Disponible sur | Résumé | Complexité |
+|---|---|---|---|
+| `ambiguity_witness` | NFA | Plus court mot (puis plus petit alphabétiquement) ayant **au moins deux** chemins | O(\|Q\|^2 * \|Sigma\|) |
+| `bisimulation_quotient` | NFA | NFA réduit : on fusionne les états **bisimilaires** (même finalité et mêmes | O(\|Q\| * \|E\|) |
+| `count_accepting_paths` | NFA | Nombre de chemins acceptants pour ``word`` (0 si le mot est rejeté). | O(\|mot\| * \|E\|) |
+| `is_unambiguous` | NFA | Vrai si tout mot accepté a un seul chemin acceptant (voir ``ambiguity_witness``). | — |
+
 ## `fa.nfa_mixins.determinization`
 
 | Méthode | Disponible sur | Résumé | Complexité |
@@ -332,21 +383,24 @@ La colonne *Disponible sur* indique les classes (DFA, NFA, GNFA) qui possèdent 
 |---|---|---|
 | `depth` | Hauteur de l'arbre (une feuille seule : 0). | — |
 | `leaves` | Feuilles de gauche à droite (symboles, ε compris). | — |
-| `to_dot` | Description Graphviz de l'arbre. | — |
+| `to_dot` | Description Graphviz de l'arbre (identifiants ``n0, n1, ...`` en pré-ordre). | — |
 | `word` | Mot lu sur les feuilles (ε ignoré). | — |
 
 ### `Regex`
 
 | Méthode | Résumé | Complexité |
 |---|---|---|
+| `alphabetic_width` | Largeur alphabétique : nombre d'**occurrences** de symboles dans l'expression (c'est | O(taille de l'expression) |
 | `derivative` | Dérivée de Brzozowski par ``symbol`` : quotient à gauche a^{-1}L. | O(taille de l'expression) par appel (plus le coût de normalisation). |
 | `firstpos` | Positions pouvant commencer un mot du langage (Glushkov). | — |
 | `followpos` | Pour chaque position i, positions pouvant suivre immédiatement i. | — |
+| `is_deterministic` | Teste si l'expression est **déterministe** (« 1-non ambiguë ») : en lisant un mot de | O(n^2) dans le pire cas (taille de ``followpos``). |
 | `lastpos` | Positions pouvant terminer un mot du langage (Glushkov). | — |
 | `nullable` | Teste si ε appartient au langage dénoté. | O(taille de l'expression) |
 | `positions` | Numérotation (à partir de 1) des occurrences de symboles, de gauche à droite. | — |
 | `simplify` | Forme normale : applique les constructeurs intelligents de bas en haut. | O(taille * log taille) |
 | `size` | Nombre de nœuds de l'arbre. | — |
+| `star_height` | Hauteur d'étoile : profondeur maximale d'imbrication d'étoiles de Kleene (``a*b*`` : 1, | O(taille de l'expression) |
 | `symbols` | Ensemble des symboles apparaissant dans l'expression. | — |
 | `to_dfa` | DFA complet équivalent, par l'automate des dérivées de Brzozowski. | O(n * \|Sigma\|) dérivées, n = nombre de dérivées distinctes (fini). |
 | `to_glushkov_nfa` | NFA de Glushkov (sans ε-transition) : états 0 (initial) et 1..n (positions). | O(n^2) dans le pire cas (taille de followpos). |
