@@ -79,6 +79,7 @@ dans `ExtendedFA` et marchent donc sur DFA, NFA et GNFA. Un drapeau de classe
 - **Déterminisation** (construction des sous-ensembles) : états = ensembles d'états, construits depuis
   la fermeture de l'état initial ; l'**ensemble vide** est un état à part entière (puits implicite).
   Pire cas *O(2ⁿ)*. Piège : la fermeture de l'état initial se calcule **avant** de supprimer les ε.
+- **Trace de déterminisation** (`determinize_trace`) : on développe chaque sous-ensemble `S` (parcours en largeur, symboles dans l'ordre) en calculant `move(S, a)` puis son ε-fermeture ; la trace garde chaque étape, les sous-ensembles finals et le DFA. `determinize()` en est la projection `.dfa`. L'ordre ne dépend pas de la graine de hachage.
 - **Opérations rationnelles** (`union`, `concatenation`, `kleene_star`) : ajout d'ε-transitions entre
   copies disjointes des automates ; le résultat est un NFA. *O(n₁ + n₂)*.
 - **Quotients par un mot** : le quotient gauche `w⁻¹L` déplace l'état initial après lecture de `w` ;

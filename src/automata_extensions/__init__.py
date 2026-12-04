@@ -17,8 +17,9 @@ patch_cached_method()
 from .fa import ExtendedDFA, ExtendedFA, ExtendedGNFA, ExtendedNFA  # noqa: E402
 from .grammar import Grammar  # noqa: E402
 from .regex import parse as parse_regex  # noqa: E402
+from .traces import DeterminizationStep, DeterminizationTrace  # noqa: E402
 
 __version__ = "0.2.0"
 
-__all__ = ["ExtendedFA", "ExtendedDFA", "ExtendedNFA", "ExtendedGNFA", "Grammar",
+__all__ = ["DeterminizationStep", "DeterminizationTrace", "ExtendedFA", "ExtendedDFA", "ExtendedNFA", "ExtendedGNFA", "Grammar",
            "parse_regex", "__version__"]
