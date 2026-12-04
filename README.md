@@ -202,6 +202,27 @@ L'algorithme **L\*** d'Angluin retrouve le DFA minimal d'un langage à partir de
 d'équivalence : ici, l'enseignant répond par `accepts_input` et par `distinguishing_word`.
 
 
+## Trace de déterminisation
+
+`determinize_trace()` rend la construction des sous-ensembles **observable** : sous-ensembles créés,
+`move` et ε-fermeture à chaque étape, états finaux, et un dictionnaire sérialisable en JSON.
+
+```python
+n = ExtendedNFA(
+    states={"p", "q", "r"}, input_symbols={"a", "b"},
+    transitions={"p": {"a": {"p", "q"}, "": {"r"}}, "q": {"b": {"q"}}, "r": {"a": {"r"}}},
+    initial_state="p", final_states={"q", "r"},
+)
+trace = n.determinize_trace()
+len(trace.subsets)  # -> 4
+trace.to_dict()["start"]  # -> ['p', 'r']
+trace.to_dict()["final_subsets"]  # -> ['S0', 'S1', 'S3']
+str(trace).splitlines()[1]  # -> 'départ : ε-fermeture({p}) = {p,r}'
+trace.dfa.is_equivalent(n.determinize())  # -> True
+```
+
+`determinize()` réutilise cette trace : le DFA est exactement `determinize_trace().dfa`.
+
 ## Visualisation
 
 ```python notest

@@ -321,6 +321,7 @@ La colonne *Disponible sur* indique les classes (DFA, NFA, GNFA) qui possèdent 
 | Méthode | Disponible sur | Résumé | Complexité |
 |---|---|---|---|
 | `determinize` | NFA | Construction des sous-ensembles : DFA équivalent au NFA. | O(2^\|Q\| * \|Sigma\|) dans le pire cas. |
+| `determinize_trace` | NFA | Construction des sous-ensembles **observable** : renvoie le DFA et toutes les étapes. | O(2^\|Q\| * \|Sigma\| * \|Q\|) dans le pire cas. |
 | `to_dfa` | NFA | Alias de ``determinize``. | O(2^\|Q\| * \|Sigma\|) |
 
 ## `fa.nfa_mixins.elimination`
