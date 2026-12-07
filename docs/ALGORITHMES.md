@@ -218,3 +218,15 @@ Ces méthodes vont au-delà du cahier des charges : chacune est vérifiée contr
 - **Inclusion** `L1 ⊆ L2` : plus court mot de `L1 \ L2` (produit avec `s1` final et `s2` non final).
 - **Explication d'une minimisation** : états inaccessibles, classes d'états équivalents fusionnées, et un
   suffixe qui sépare deux classes restantes (`distinguishing_suffix`). *O(n²·|Σ|)*.
+
+## Vérification de propriétés avec témoin
+
+- **Vide** : plus court mot accepté (parcours en largeur). **Universel** : plus court mot *rejeté*, c'est-à-dire plus
+  court mot accepté du complément.
+- **Fini** : le DFA élagué n'a pas de cycle ; on compte alors les mots par longueur (programmation dynamique).
+  Sinon le témoin est le plus court mot accepté d'au moins `n` lettres (`n` = états du DFA élagué) : il repasse
+  par un état, ce qui donne la boucle `y` de `x yᵏ z`.
+- **Clos par préfixe** : plus court mot de `Pref(L) \ L`, où `Pref(L)` est l'automate élagué dont **tous** les états
+  sont finaux. **Clos par suffixe** : même chose sur le langage miroir, puis on retourne le mot.
+- **Sans étoile** (Schützenberger) : on parcourt les transformations d'états du DFA minimal ; une transformation à
+  cycle de longueur au moins 2 prouve que `wⁿ ≠ wⁿ⁺¹` pour tout `n`, donc que le monoïde n'est pas apériodique.
