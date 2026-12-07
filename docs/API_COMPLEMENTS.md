@@ -1,5 +1,7 @@
 # Supplément d'API : expressions, grammaires et algèbre
 
+Auteur : **SEFOUDINE Adnan**
+
 Ce supplément complète la référence PDF principale avec les API ajoutées depuis sa première
 édition. Les signatures, résumés et complexités de toutes les méthodes d'automates sont aussi
 maintenus dans [`API.md`](API.md), généré depuis les docstrings. Les exemples ci-dessous utilisent
@@ -99,7 +101,7 @@ two_state_gnfa = gnfa.eliminate_states()
 
 `parse` et `parse_regex` analysent `|`, `*`, `+`, `?`, les parenthèses et les échappements. Les
 constructeurs `union`, `concat`, `star`, `plus`, `optional`, ainsi que les nœuds `Empty`,
-`Epsilon`, `Symbol`, `Union`, `Concat` et `Star`, construisent l'AST immuable. `EMcode PTY` et `EPSILON`
+`Epsilon`, `Symbol`, `Union`, `Concat` et `Star`, construisent l'AST immuable. `EMPTY` et `EPSILON`
 sont les constantes des langages vide et du mot vide.
 
 ```python
@@ -311,7 +313,7 @@ assert tex_escape("q_1") == r"q\_1"
 
 ## Référence complète
 
-La référence générée [`API.md`](API.md) recense 150 noms d'API de méthodes d'automates, avec les
+La référence générée [`API.md`](API.md) recense toutes les méthodes publiques des automates, avec les
 classes concernées, une description et la complexité lorsque celle-ci est documentée. Le manuel
 PDF principal présente les méthodes historiques avec exemples ; le présent supplément ajoute les
 API récentes ci-dessus. L'ensemble constitue le manuel d'usage de l'extension. Les classes de
