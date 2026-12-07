@@ -208,3 +208,13 @@ Ces méthodes vont au-delà du cahier des charges : chacune est vérifiée contr
 | `ambiguity_witness` | *O(n²·\|Σ\|)* |
 | `bisimulation_quotient` | *O(n·\|E\|)* |
 | `rank`, `nth_word` | *O(\|mot\|·n·\|Σ\|)* |
+
+## Résultats explicatifs et comparaisons unifiées
+
+- **Conversion** : une expression régulière devient un DFA (dérivées de Brzozowski), une grammaire régulière un
+  NFA ; `check_equivalence` et `check_inclusion` travaillent ensuite sur des DFA, sur l'union des alphabets.
+- **Égalité** : le plus court mot de la différence symétrique, trouvé par parcours en largeur du produit des
+  DFA (finalités différentes). `accepted_by` indique lequel des deux langages contient ce mot.
+- **Inclusion** `L1 ⊆ L2` : plus court mot de `L1 \ L2` (produit avec `s1` final et `s2` non final).
+- **Explication d'une minimisation** : états inaccessibles, classes d'états équivalents fusionnées, et un
+  suffixe qui sépare deux classes restantes (`distinguishing_suffix`). *O(n²·|Σ|)*.

@@ -41,6 +41,12 @@ La colonne *Disponible sur* indique les classes (DFA, NFA, GNFA) qui possèdent 
 |---|---|---|---|
 | `execution_trace` | DFA | Trace complète de la lecture de ``word``. | O(\|mot\|) |
 
+## `fa.dfa_mixins.explain`
+
+| Méthode | Disponible sur | Résumé | Complexité |
+|---|---|---|---|
+| `explain_minimization` | DFA | Explique la minimisation : états inaccessibles supprimés, classes d'états équivalents fusionnées, | O(\|Q\|^2 * \|Sigma\|) |
+
 ## `fa.dfa_mixins.from_regex`
 
 | Méthode | Disponible sur | Résumé | Complexité |
@@ -364,14 +370,18 @@ La colonne *Disponible sur* indique les classes (DFA, NFA, GNFA) qui possèdent 
 | Méthode | Résumé | Complexité |
 |---|---|---|
 | `derive` | Une dérivation la plus courte de ``word``, sous forme d'une chaîne de formes | O(\|P\| * \|mot\|^2) dans le pire cas. |
+| `distinguishing_word` | Plus court mot qu'un seul des deux langages contient, ou ``None`` s'ils sont égaux. | O(n1 * n2 * \|Sigma\|) |
 | `from_string` | Lit une grammaire au format classique, une ligne par non-terminal :: | O(taille du texte) |
 | `generates` | Teste si ``word`` appartient au langage (grammaires régulières seulement). | — |
+| `is_equivalent` | Cette grammaire et ``other`` (DFA, NFA, ``Regex`` ou ``Grammar`` régulière) engendrent-elles le même | O(n1 * n2 * \|Sigma\|) |
+| `is_included_in` | Le langage de cette grammaire est-il inclus dans celui de ``other`` ? | O(n1 * n2 * \|Sigma\|) |
 | `is_left_linear` | Toute règle est ``A -> B w`` ou ``A -> w``. | — |
 | `is_regular` | Linéaire à droite *ou* à gauche (pas un mélange des deux). | — |
 | `is_right_linear` | Toute règle est ``A -> w B`` ou ``A -> w`` (w terminal, B non-terminal). | — |
 | `reverse` | Grammaire du langage miroir : chaque membre droit est renversé. | — |
 | `rules_for` | Règles de ``nonterminal``, triées (la règle ε en dernier). | — |
 | `to_nfa` | NFA (avec ε-transitions) reconnaissant le langage de la grammaire. | O(\|P\| * longueur maximale d'un membre droit) |
+| `to_regex` | Expression régulière (texte) du langage de la grammaire, par le NFA puis l'élimination d'états. | O(n^3) opérations sur des expressions (n = nombre d'états du NFA). |
 
 ### `DerivationStep`
 
@@ -399,9 +409,12 @@ La colonne *Disponible sur* indique les classes (DFA, NFA, GNFA) qui possèdent 
 |---|---|---|
 | `alphabetic_width` | Largeur alphabétique : nombre d'**occurrences** de symboles dans l'expression (c'est | O(taille de l'expression) |
 | `derivative` | Dérivée de Brzozowski par ``symbol`` : quotient à gauche a^{-1}L. | O(taille de l'expression) par appel (plus le coût de normalisation). |
+| `distinguishing_word` | Plus court mot (puis plus petit alphabétiquement) qu'un seul des deux langages contient, ou | O(n1 * n2 * \|Sigma\|) |
 | `firstpos` | Positions pouvant commencer un mot du langage (Glushkov). | — |
 | `followpos` | Pour chaque position i, positions pouvant suivre immédiatement i. | — |
 | `is_deterministic` | Teste si l'expression est **déterministe** (« 1-non ambiguë ») : en lisant un mot de | O(n^2) dans le pire cas (taille de ``followpos``). |
+| `is_equivalent` | Cette expression et ``other`` (DFA, NFA, ``Regex`` ou ``Grammar`` régulière) décrivent-elles le même | O(n1 * n2 * \|Sigma\|) (produit des DFA). |
+| `is_included_in` | Le langage de cette expression est-il inclus dans celui de ``other`` (DFA, NFA, ``Regex`` ou | O(n1 * n2 * \|Sigma\|) |
 | `lastpos` | Positions pouvant terminer un mot du langage (Glushkov). | — |
 | `nullable` | Teste si ε appartient au langage dénoté. | O(taille de l'expression) |
 | `positions` | Numérotation (à partir de 1) des occurrences de symboles, de gauche à droite. | — |

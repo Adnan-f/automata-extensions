@@ -25,7 +25,9 @@ def _coerce(fa):
         return ExtendedDFA(**fa.input_parameters)
     if isinstance(fa, NFA):
         return ExtendedNFA(**fa.input_parameters)
-    raise TypeError(f"automate non supporté : {type(fa).__name__}")
+    from ...conversion import to_automaton
+
+    return to_automaton(fa)
 
 
 def _as_dfa(fa):

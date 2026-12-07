@@ -2,6 +2,8 @@
 
 ## Non publié
 
+- Résultats explicatifs (`Verdict`, `EqualityResult`, `InclusionResult`, `PropertyResult`, `MinimizationResult` : `result`, `witness`, `proof`) ; `check_equivalence` et `check_inclusion` sur DFA, NFA, Regex et Grammar ; `Regex.is_equivalent` / `is_included_in` / `distinguishing_word` ; `Grammar.to_regex` / `is_equivalent` / `is_included_in` / `distinguishing_word` ; `ExtendedDFA.explain_minimization()`.
+
 - `ExtendedNFA.determinize_trace()` : déterminisation observable (`DeterminizationTrace`, sérialisable) ; `determinize()` la réutilise.
 
 - `ExtendedDFA.distinguishing_suffix(p, q)` : plus court suffixe qui distingue deux états (`None` si équivalents).

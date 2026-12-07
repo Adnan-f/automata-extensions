@@ -223,6 +223,32 @@ trace.dfa.is_equivalent(n.determinize())  # -> True
 
 `determinize()` réutilise cette trace : le DFA est exactement `determinize_trace().dfa`.
 
+## Comparer des langages, avec preuve
+
+`check_equivalence` et `check_inclusion` acceptent des **DFA, NFA, expressions régulières et grammaires
+régulières**, mélangés librement. Chaque réponse est un objet immuable avec `result`, `witness` (un plus court
+mot contre-exemple) et `proof` (explication lisible).
+
+```python
+from automata_extensions import check_equivalence, check_inclusion
+from automata_extensions.grammar import Grammar
+
+grammar = Grammar.from_string("S -> aS | b")
+check_equivalence(grammar, parse_regex("a*b")).result  # -> True
+verdict = check_equivalence(parse_regex("(a|b)*a"), parse_regex("(a|b)*"))
+(verdict.result, verdict.witness, verdict.accepted_by)  # -> (False, '', 'right')
+str(verdict).splitlines()[0]  # -> 'Les deux langages sont-ils égaux ? -> non'
+check_inclusion(parse_regex("a+"), parse_regex("aa+")).witness  # -> 'a'
+grammar.is_equivalent(parse_regex("a*b"))  # -> True
+parse_regex("a*b").is_included_in(grammar)  # -> True
+parse_regex("a*b").distinguishing_word(parse_regex("a*bb|a*b"))  # -> 'bb'
+grammar.to_regex()  # -> 'a*b'
+d.explain_minimization().result  # -> True
+```
+
+Une grammaire non régulière lève une `ValueError` claire. Les méthodes booléennes existantes sont inchangées :
+les résultats explicatifs les complètent.
+
 ## Visualisation
 
 ```python notest
