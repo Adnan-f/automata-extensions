@@ -2,6 +2,8 @@
 
 ## Non publié
 
+- `check_empty`, `check_finite`, `check_universal`, `check_prefix_closed`, `check_suffix_closed`, `check_star_free` : propriétés d'un langage (DFA, NFA, Regex ou Grammar) avec témoin minimal et preuve.
+
 - Résultats explicatifs (`Verdict`, `EqualityResult`, `InclusionResult`, `PropertyResult`, `MinimizationResult` : `result`, `witness`, `proof`) ; `check_equivalence` et `check_inclusion` sur DFA, NFA, Regex et Grammar ; `Regex.is_equivalent` / `is_included_in` / `distinguishing_word` ; `Grammar.to_regex` / `is_equivalent` / `is_included_in` / `distinguishing_word` ; `ExtendedDFA.explain_minimization()`.
 
 - `ExtendedNFA.determinize_trace()` : déterminisation observable (`DeterminizationTrace`, sérialisable) ; `determinize()` la réutilise.

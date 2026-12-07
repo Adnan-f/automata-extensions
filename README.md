@@ -249,6 +249,30 @@ d.explain_minimization().result  # -> True
 Une grammaire non régulière lève une `ValueError` claire. Les méthodes booléennes existantes sont inchangées :
 les résultats explicatifs les complètent.
 
+## Vérifier des propriétés, avec témoin
+
+`check_empty`, `check_finite`, `check_universal`, `check_prefix_closed`, `check_suffix_closed` et
+`check_star_free` répondent par un `PropertyResult` : `result`, `witness` (un témoin minimal quand il existe) et
+`proof`. Le langage peut être un DFA, un NFA, une expression régulière ou une grammaire régulière.
+
+```python
+from automata_extensions import (check_empty, check_finite, check_prefix_closed, check_star_free,
+                                 check_suffix_closed, check_universal)
+
+check_empty(parse_regex("ab")).witness  # -> 'ab'
+check_finite(parse_regex("a*")).result  # -> False
+check_finite(parse_regex("a*")).witness  # -> 'a'
+check_universal(parse_regex("(a|b)*a")).witness  # -> ''
+check_prefix_closed(parse_regex("()|ab")).witness  # -> 'a'
+check_suffix_closed(parse_regex("()|ab")).witness  # -> 'b'
+check_star_free(parse_regex("(aa)*")).witness  # -> 'a'
+check_star_free(parse_regex("(ab)*")).result  # -> True
+str(check_prefix_closed(parse_regex("()|ab"))).splitlines()[0]  # -> 'Le langage est-il clos par préfixe ? -> non'
+```
+
+Le langage vide est fini, non universel et clos par préfixe et par suffixe (par vacuité). Pour `check_star_free`,
+le témoin est un mot dont les puissances ne stationnent jamais dans le monoïde syntaxique (Schützenberger).
+
 ## Visualisation
 
 ```python notest
