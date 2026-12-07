@@ -3,6 +3,7 @@
 from automata.fa.dfa import DFA
 
 from .base import ExtendedFA
+from .dfa_mixins.explain import ExplainMixin
 from .dfa_mixins.distinction import DistinctionMixin
 from .dfa_mixins.hopcroft import HopcroftMixin
 from .dfa_mixins.completeness import CompletenessMixin
@@ -21,6 +22,7 @@ from .dfa_mixins.syntactic_monoid import SyntacticMonoidMixin
 
 
 class ExtendedDFA(
+    ExplainMixin,
     DistinctionMixin,
     HopcroftMixin,
     SyntacticMonoidMixin,

@@ -226,6 +226,60 @@ class Regex:
                 stack.extend((child, False) for child in children)
         return heights[id(self)]
 
+    def is_equivalent(self, other) -> bool:
+        """
+        Cette expression et ``other`` (DFA, NFA, ``Regex`` ou ``Grammar`` régulière) décrivent-elles le même
+        langage ? Pour le témoin et la preuve, voir ``check_equivalence``.
+
+        Complexity
+        ----------
+        O(n1 * n2 * |Sigma|) (produit des DFA).
+
+        Examples
+        --------
+        >>> parse_regex("(a|b)*").is_equivalent(parse_regex("(a*b*)*"))
+        True
+        """
+        from ..properties import check_equivalence
+
+        return check_equivalence(self, other).result
+
+    def is_included_in(self, other) -> bool:
+        """
+        Le langage de cette expression est-il inclus dans celui de ``other`` (DFA, NFA, ``Regex`` ou
+        ``Grammar`` régulière) ?
+
+        Complexity
+        ----------
+        O(n1 * n2 * |Sigma|)
+
+        Examples
+        --------
+        >>> parse_regex("a+").is_included_in(parse_regex("a*"))
+        True
+        """
+        from ..properties import check_inclusion
+
+        return check_inclusion(self, other).result
+
+    def distinguishing_word(self, other):
+        """
+        Plus court mot (puis plus petit alphabétiquement) qu'un seul des deux langages contient, ou
+        ``None`` s'ils sont égaux.
+
+        Complexity
+        ----------
+        O(n1 * n2 * |Sigma|)
+
+        Examples
+        --------
+        >>> parse_regex("a*b").distinguishing_word(parse_regex("a*bb|a*b"))
+        'bb'
+        """
+        from ..properties import check_equivalence
+
+        return check_equivalence(self, other).witness
+
     def to_glushkov_nfa(self, input_symbols: Optional[Iterable[str]] = None):
         """
         NFA de Glushkov (sans ε-transition) : états 0 (initial) et 1..n (positions).

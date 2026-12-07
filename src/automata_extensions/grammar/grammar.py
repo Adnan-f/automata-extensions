@@ -236,6 +236,84 @@ class Grammar:
             final_states=frozenset({final}),
         )
 
+    # ---- comparaison de langages ----------------------------------------
+    def to_regex(self) -> str:
+        """
+        Expression régulière (texte) du langage de la grammaire, par le NFA puis l'élimination d'états.
+
+        Raises
+        ------
+        ValueError
+            Si la grammaire n'est pas régulière.
+
+        Complexity
+        ----------
+        O(n^3) opérations sur des expressions (n = nombre d'états du NFA).
+
+        Examples
+        --------
+        >>> Grammar.from_string("S -> aS | b").to_regex()
+        'a*b'
+        """
+        return self.to_nfa().to_regex()
+
+    def is_equivalent(self, other) -> bool:
+        """
+        Cette grammaire et ``other`` (DFA, NFA, ``Regex`` ou ``Grammar`` régulière) engendrent-elles le même
+        langage ? Pour le témoin et la preuve, voir ``check_equivalence``.
+
+        Raises
+        ------
+        ValueError
+            Si une grammaire n'est pas régulière.
+
+        Complexity
+        ----------
+        O(n1 * n2 * |Sigma|)
+
+        Examples
+        --------
+        >>> Grammar.from_string("S -> aS | b").is_equivalent(parse_regex("a*b"))
+        True
+        """
+        from ..properties import check_equivalence
+
+        return check_equivalence(self, other).result
+
+    def is_included_in(self, other) -> bool:
+        """
+        Le langage de cette grammaire est-il inclus dans celui de ``other`` ?
+
+        Complexity
+        ----------
+        O(n1 * n2 * |Sigma|)
+
+        Examples
+        --------
+        >>> Grammar.from_string("S -> aS | b").is_included_in(parse_regex("(a|b)*"))
+        True
+        """
+        from ..properties import check_inclusion
+
+        return check_inclusion(self, other).result
+
+    def distinguishing_word(self, other):
+        """
+        Plus court mot qu'un seul des deux langages contient, ou ``None`` s'ils sont égaux.
+
+        Complexity
+        ----------
+        O(n1 * n2 * |Sigma|)
+
+        Examples
+        --------
+        >>> Grammar.from_string("S -> aS | b").distinguishing_word(parse_regex("a*b|a*bb"))
+        'bb'
+        """
+        from ..properties import check_equivalence
+
+        return check_equivalence(self, other).witness
+
     # ---- dérivation -----------------------------------------------------
     def generates(self, word: str) -> bool:
         """Teste si ``word`` appartient au langage (grammaires régulières seulement)."""
