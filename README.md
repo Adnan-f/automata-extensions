@@ -9,7 +9,7 @@ Projet développé par **SEFOUDINE Adnan**.
 Le projet ajoute notamment l'accessibilité et les parcours de graphes, les opérations et la
 minimisation des automates, les conversions automates/expressions/grammaires, les dérivées et
 positions d'expressions régulières, ainsi que des exercices corrigés par équivalence de langages.
-La référence complète et les exemples sont disponibles dans le [manuel PDF](docs/automata_extensions_guide.pdf)
+La référence complète et les exemples sont disponibles dans le [manuel PDF](automata_extensions_documentation.pdf)
 et dans la [référence de l'API](docs/API.md).
 
 La bibliothèque d'origine n'est **jamais modifiée** : tout est ajouté par héritage et *mixins*
