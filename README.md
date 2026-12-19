@@ -12,18 +12,38 @@ La bibliothèque d'origine n'est **jamais modifiée** : tout est ajouté par hé
 
 ## Installation
 
+**Prérequis**
+
+- Python **3.11 ou plus** (testé avec 3.12)
+- [automata-lib](https://github.com/caleb531/automata) **9.2.0** exactement (installée automatiquement)
+- Dépendances : voir [`requirements.txt`](requirements.txt)
+
 ```bash
-git clone https://github.com/<votre-compte>/automata-extensions.git
+git clone https://github.com/Adnan-f/automata-extensions.git
 cd automata-extensions
-python -m venv .venv && source .venv/bin/activate
+python -m venv .venv && source .venv/bin/activate   # Windows : .venv\Scripts\activate
+python -m pip install --upgrade pip
 pip install -e ".[dev]"
 ```
 
-Optionnel (rendu SVG/PNG/PDF, compilation du TikZ) — sous Arch Linux :
+Pour une installation minimale (sans pytest) : `pip install -e .`
+ou `pip install -r requirements.txt`.
+
+Vérification :
 
 ```bash
-sudo pacman -S --needed graphviz texlive-pictures texlive-latexextra
+python -c "import automata_extensions as ae; print(ae.__version__)"
+python -m pytest -q
 ```
+
+**Optionnel : Graphviz et LaTeX** (rendu SVG/PNG/PDF, compilation du TikZ)
+
+| Système | Commande |
+|---|---|
+| Ubuntu / Debian | `sudo apt install graphviz texlive-pictures texlive-latex-extra` |
+| macOS (Homebrew) | `brew install graphviz` puis `brew install --cask mactex-no-gui` |
+| Arch Linux | `sudo pacman -S --needed graphviz texlive-pictures texlive-latexextra` |
+| Windows | installer [Graphviz](https://graphviz.org/download/) (cocher « add to PATH ») et MiKTeX |
 
 Sans Graphviz, tout fonctionne sauf `svg()`, `png()`, `pdf()` et `save()` ; `dot()`, `tikz()`,
 `latex()` et `animate()` sont produits en Python pur.
