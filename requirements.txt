@@ -1,0 +1,21 @@
+# === Dépendances d'exécution ===
+automata-lib==9.2.0
+graphviz
+
+# Dépendances d'automata-lib (installées automatiquement, listées pour mémoire)
+frozendict
+networkx
+
+# === Développement et tests ===
+pytest
+pytest-cov
+
+# === Notebooks de démonstration ===
+jupyterlab
+ipykernel
+
+# === Affichage automatique des automates dans Jupyter ===
+# (utilisé par show_diagram() d'automata-lib ; nécessite le programme Graphviz
+#  et ses fichiers de développement sur le système, voir le README)
+pygraphviz
+coloraide

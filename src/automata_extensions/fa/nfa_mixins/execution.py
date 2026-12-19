@@ -4,6 +4,8 @@ from __future__ import annotations
 
 from typing import FrozenSet, List, Tuple
 
+from ...utils.ordering import state_label
+
 
 class NFAExecutionMixin:
     """Trace pas à pas de la lecture d'un mot par un NFA."""
@@ -13,7 +15,7 @@ class NFAExecutionMixin:
 
     @staticmethod
     def _format_config(states) -> str:
-        return "{" + ", ".join(sorted(map(str, states))) + "}"
+        return "{" + ", ".join(sorted(map(state_label, states))) + "}"
 
     def execution_trace(self, word: str) -> List[Tuple[FrozenSet, str, FrozenSet]]:
         """

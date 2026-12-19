@@ -4,6 +4,8 @@ from __future__ import annotations
 
 from typing import List, Tuple
 
+from ...utils.ordering import state_label
+
 
 class ExecutionMixin:
     """Trace pas à pas de la lecture d'un mot par un DFA."""
@@ -13,7 +15,7 @@ class ExecutionMixin:
 
     @staticmethod
     def _format_config(state) -> str:
-        return str(state)
+        return state_label(state)
 
     def execution_trace(self, word: str) -> List[Tuple]:
         """
