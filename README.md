@@ -20,29 +20,41 @@ La bibliothèque d'origine n'est **jamais modifiée** : tout est ajouté par hé
 
 ## Installation
 
-Prérequis : **Python 3.11 ou supérieur** et **automata-lib 9.2.0** (version verrouillée par le
-projet). Les dépendances Python de production sont déclarées dans `pyproject.toml`; le groupe
-`dev` ajoute pytest et pytest-cov.
+**Prérequis**
+
+- Python **3.11 ou supérieur**
+- [automata-lib](https://github.com/caleb531/automata) **9.2.0** exactement (installée automatiquement)
+- Dépendances : voir [`requirements.txt`](requirements.txt) et `pyproject.toml`
 
 ```bash
-# Depuis la racine du dépôt cloné ou téléchargé depuis GitHub
+git clone https://github.com/Adnan-f/automata-extensions.git
 cd automata-extensions
-python -m venv .venv && source .venv/bin/activate
+python -m venv .venv && source .venv/bin/activate   # Windows : .venv\Scripts\activate
 python -m pip install --upgrade pip
-pip install -e ".[dev]"
+pip install -e ".[dev]"      # avec pytest et pytest-cov
 ```
 
-Pour installer les dépendances d'exécution uniquement, utilisez `pip install -e .`.
+Installation minimale (sans les outils de test) : `pip install -e .`
+ou `pip install -r requirements.txt`.
 
-Optionnel (rendu SVG/PNG/PDF, compilation du TikZ) — sous Arch Linux :
+Vérification :
 
 ```bash
-sudo pacman -S --needed graphviz texlive-pictures texlive-latexextra
+python -c "import automata_extensions as ae; print(ae.__version__)"
+python -m pytest -q
 ```
+
+**Optionnel : Graphviz et LaTeX** (rendu SVG/PNG/PDF, compilation du TikZ)
+
+| Système | Commande |
+|---|---|
+| Ubuntu / Debian | `sudo apt install graphviz texlive-pictures texlive-latex-extra` |
+| macOS (Homebrew) | `brew install graphviz` puis `brew install --cask mactex-no-gui` |
+| Arch Linux | `sudo pacman -S --needed graphviz texlive-pictures texlive-latexextra` |
+| Windows | installer [Graphviz](https://graphviz.org/download/) (cocher « add to PATH ») et MiKTeX |
 
 Sans Graphviz, tout fonctionne sauf `svg()`, `png()`, `pdf()` et `save()` ; `dot()`, `tikz()`,
 `latex()` et `animate()` sont produits en Python pur.
-
 ## Démarrage rapide
 
 Les exemples ci-dessous sont **exécutés par les tests** : la valeur après `# ->` est celle
