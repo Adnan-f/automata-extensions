@@ -407,7 +407,7 @@ installés, de vraies compilations LaTeX, rendus Graphviz et exécutions JavaScr
 - Vidéo de présentation (YouTube) : https://youtu.be/zPLvAk-E5Vw
 - Copie de sauvegarde de la vidéo (Release GitHub) : https://github.com/Adnan-f/automata-extensions/releases/tag/v1.0
 - Documentation technique complète (PDF) : [automata_extensions_documentation.pdf](automata_extensions_documentation.pdf)
-- Notebook de démonstration : [notebooks/demo_video.ipynb](notebooks/demo_automata_extensions.ipynb)
+- Notebook de démonstration : [notebooks/demo_automata_extensions.ipynb](notebooks/demo_automata_extensions.ipynb)
 
 ## Attribution et licence
 
