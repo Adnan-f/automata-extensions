@@ -31,24 +31,67 @@ class PrefixMixin:
 
     def prefix_closed_sublanguage(self: DFAType) -> DFAType:
         """
-        Plus grand sous-langage préfixe-clos inclus dans L(self).
+        Construit le plus grand sous-langage préfixe-clos inclus dans L(self).
 
-        Obtenu en rendant finaux tous les états utiles, puis en élaguant.
+        Un mot est accepté si lui-même et tous ses préfixes sont acceptés
+        par l'automate d'origine.
+
+        Les transitions menant à un état non final sont redirigées
+        vers un état puits non final.
 
         Returns
         -------
         DFA
-            Nouvel automate dont le langage est préfixe-clos.
+            Nouvel automate reconnaissant le plus grand sous-langage
+            préfixe-clos de L(self).
 
         Complexity
         ----------
-        O(|Q| + |E|)
+        O(|Q| * |Σ|)
         """
-        useful = self.useful_states()
         params = dict(self.input_parameters)
-        if "final_states" in params:
-            params["final_states"] = frozenset(useful)
-        else:
-            raise TypeError("prefix_closed_sublanguage: nécessite des final_states (pas GNFA).")
-        result = self.__class__(**params)
-        return result.trim()
+
+        states = set(self.states)
+        alphabet = set(self.input_symbols)
+        final_states = set(self.final_states)
+        original_transitions = self.transitions
+
+        if "final_states" not in params or "transitions" not in params:
+            raise TypeError(
+                "prefix_closed_sublanguage: nécessite un DFA."
+            )
+
+        # Création d'un état puits qui ne peut jamais être accepté.
+        sink = "__prefix_rejecting_sink__"
+        while sink in states:
+            sink += "_"
+
+        states.add(sink)
+
+        transitions = {}
+
+        for state in states:
+            transitions[state] = {}
+
+            for symbol in alphabet:
+                if state == sink:
+                    transitions[state][symbol] = sink
+                    continue
+
+                outgoing = original_transitions.get(state, {})
+
+                if state in final_states and symbol in outgoing:
+                    target = outgoing[symbol]
+
+                    if target in final_states:
+                        transitions[state][symbol] = target
+                    else:
+                        transitions[state][symbol] = sink
+                else:
+                    transitions[state][symbol] = sink
+
+        params["states"] = frozenset(states)
+        params["transitions"] = transitions
+        params["final_states"] = frozenset(final_states)
+
+        return self.__class__(**params)

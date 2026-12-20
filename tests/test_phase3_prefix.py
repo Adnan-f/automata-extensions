@@ -20,7 +20,8 @@ def test_prefix_closed_sublanguage_contains_empty_word(d):
     assert sub.accepts_input("")
 
 
-def test_prefix_closed_sublanguage_accepts_prefix_of_accepted_word(d):
+def test_prefix_closed_sublanguage_rejects_words_with_nonfinal_prefix(d):
     sub = d.prefix_closed_sublanguage()
-    assert not d.accepts_input("aa")
-    assert sub.accepts_input("aa")
+
+    assert not sub.accepts_input("aa")
+    assert not sub.accepts_input("a")
