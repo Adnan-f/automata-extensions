@@ -402,6 +402,13 @@ La suite comprend des tests de **propriétés** comparés à des définitions in
 de **couverture du cahier des charges** (`tests/test_spec_coverage.py`) et, si les outils sont
 installés, de vraies compilations LaTeX, rendus Graphviz et exécutions JavaScript.
 
+## Présentation vidéo et documentation
+
+- Vidéo de présentation (YouTube) : https://youtu.be/zPLvAk-E5Vw
+- Copie de sauvegarde de la vidéo (Release GitHub) : https://github.com/Adnan-f/automata-extensions/releases/tag/v1.0
+- Documentation technique complète (PDF) : [docs/automata_extensions_documentation.pdf](docs/automata_extensions_documentation.pdf)
+- Notebook de démonstration : [notebooks/demo_video.ipynb](notebooks/demo_automata_extensions.ipynb)
+
 ## Attribution et licence
 
 Cette extension s'appuie sur [automata-lib](https://github.com/caleb531/automata), bibliothèque
