@@ -20,3 +20,4 @@ dist/
 !docs/img/*.svg
 !docs/img/*.png
 !automata_extensions_documentation.pdf
+*.mp4
